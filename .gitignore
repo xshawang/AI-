@@ -1,0 +1,8 @@
+data/.lock/
+data/.lark-lock/
+data/*.tmp
+data/hook-errors.log
+data/lark-state.json
+models/*.tmp
+notify/*.tmp
+.env

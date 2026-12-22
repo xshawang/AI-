@@ -1,0 +1,17 @@
+{
+  "lessonThreshold": 3,
+  "dashboardPort": 4320,
+  "workspaceDir": "workspace",
+  "defaultRoleParallelism": 1,
+  "roleParallelism": {
+    "backend-developer": 2,
+    "frontend-developer": 2
+  },
+  "reworkEstimateRatio": 0.4,
+  "calibration": {
+    "minSamples": 2,
+    "minFactor": 0.3,
+    "maxFactor": 3
+  },
+  "maxEvents": 500
+}

@@ -1,0 +1,199 @@
+{
+  "name": "AI 团队软件工程标准流程",
+  "roles": [
+    {
+      "id": "team-lead",
+      "name": "项目经理",
+      "short": "PM",
+      "color": "#666666",
+      "agent": null,
+      "desc": "主会话担任：编排流程、拆解排期、验收交付、记录返工、主持复盘",
+      "colorDark": "#9c9c9c"
+    },
+    {
+      "id": "product-manager",
+      "name": "产品经理",
+      "short": "PD",
+      "color": "#ee7fac",
+      "agent": "product-manager",
+      "desc": "需求澄清、PRD、用户故事与验收标准",
+      "colorDark": "#e24d8b"
+    },
+    {
+      "id": "architect",
+      "name": "架构师",
+      "short": "AR",
+      "color": "#6a4ce2",
+      "agent": "architect",
+      "desc": "技术选型、架构设计、接口与数据模型、任务拆解与预估",
+      "colorDark": "#9887ef"
+    },
+    {
+      "id": "ui-designer",
+      "name": "UI/UX 设计师",
+      "short": "UI",
+      "color": "#f2a600",
+      "agent": "ui-designer",
+      "desc": "信息架构、交互流程、页面规格与设计规范",
+      "colorDark": "#d28e05"
+    },
+    {
+      "id": "backend-developer",
+      "name": "后端工程师",
+      "short": "BE",
+      "color": "#008a17",
+      "agent": "backend-developer",
+      "desc": "服务端、数据库、接口实现与单元测试",
+      "colorDark": "#0aac23"
+    },
+    {
+      "id": "frontend-developer",
+      "name": "前端工程师",
+      "short": "FE",
+      "color": "#00b894",
+      "agent": "frontend-developer",
+      "desc": "页面、组件、状态管理与前端测试",
+      "colorDark": "#00a888"
+    },
+    {
+      "id": "code-reviewer",
+      "name": "代码评审",
+      "short": "CR",
+      "color": "#ec4647",
+      "agent": "code-reviewer",
+      "desc": "代码质量、安全、规范与经验规则检查",
+      "colorDark": "#eb6263"
+    },
+    {
+      "id": "qa-engineer",
+      "name": "测试工程师",
+      "short": "QA",
+      "color": "#f47230",
+      "agent": "qa-engineer",
+      "desc": "测试用例、功能/集成/回归测试、缺陷报告",
+      "colorDark": "#e76624"
+    },
+    {
+      "id": "devops-engineer",
+      "name": "运维发布",
+      "short": "OP",
+      "color": "#257de0",
+      "agent": "devops-engineer",
+      "desc": "构建脚本、部署配置、CI、发布说明",
+      "colorDark": "#338ced"
+    }
+  ],
+  "stages": [
+    {
+      "id": "requirements",
+      "name": "需求分析",
+      "roles": [
+        "product-manager"
+      ],
+      "deliverables": [
+        "docs/01-PRD.md"
+      ],
+      "exitCriteria": [
+        "每个功能都有用户故事与可验证的验收标准",
+        "明确范围内/范围外，列出待确认问题",
+        "包含非功能需求（性能、安全、兼容性）"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "系统设计",
+      "roles": [
+        "architect",
+        "ui-designer"
+      ],
+      "deliverables": [
+        "docs/02-architecture.md",
+        "docs/03-ui-spec.md",
+        "docs/04-task-plan.json"
+      ],
+      "exitCriteria": [
+        "技术选型有理由，目录结构、模块边界清晰",
+        "接口契约与数据模型可直接用于开发",
+        "任务拆解到 15~120 分钟粒度，含角色、依赖、预估"
+      ]
+    },
+    {
+      "id": "development",
+      "name": "开发实现",
+      "roles": [
+        "backend-developer",
+        "frontend-developer"
+      ],
+      "deliverables": [
+        "src/**",
+        "单元测试"
+      ],
+      "exitCriteria": [
+        "实现符合接口契约与 UI 规格",
+        "新增代码有单元测试且本地通过",
+        "无硬编码密钥，无未处理的错误分支"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "代码评审",
+      "roles": [
+        "code-reviewer"
+      ],
+      "deliverables": [
+        "docs/reviews/*.md"
+      ],
+      "exitCriteria": [
+        "无阻断级问题（正确性、安全、数据丢失）",
+        "逐条核对团队经验规则",
+        "结论为“通过”"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "测试验证",
+      "roles": [
+        "qa-engineer"
+      ],
+      "deliverables": [
+        "docs/05-test-report.md",
+        "tests/**"
+      ],
+      "exitCriteria": [
+        "验收标准逐条有用例且已执行",
+        "阻断/严重缺陷为 0",
+        "结论为“通过”"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "部署发布",
+      "roles": [
+        "devops-engineer"
+      ],
+      "deliverables": [
+        "README.md",
+        "部署/启动脚本",
+        "docs/06-release-notes.md"
+      ],
+      "exitCriteria": [
+        "从零按文档可一键启动/构建",
+        "发布说明列出功能、已知问题、回滚方式"
+      ]
+    },
+    {
+      "id": "retrospective",
+      "name": "复盘总结",
+      "roles": [
+        "team-lead"
+      ],
+      "deliverables": [
+        "docs/07-retrospective.md"
+      ],
+      "exitCriteria": [
+        "统计预估偏差与返工原因",
+        "达到阈值的返工已沉淀为流程规则"
+      ]
+    }
+  ]
+}
