@@ -1,15 +1,43 @@
 {
-  "enabled": false,
+  "enabled": true,
   "domain": "https://open.larksuite.com",
   "appIdEnv": "LARK_APP_ID",
   "appSecretEnv": "LARK_APP_SECRET",
   "chats": {
-    "team": { "name": "团队总群", "id": "oc_3040292ea4376795cd72af3dacba0d2e" },
-    "pm": { "name": "项目经理", "id": "oc_177c3fd5f7c9075c9e759f505a95b7a8" },
-    "dev": { "name": "开发", "id": "oc_4ec54bd0f0c6b6b83e6bc0af71aa931b" },
-    "ops": { "name": "运维", "id": "oc_a7133e0454d563432a0ee9c02e820c70" },
-    "qa": { "name": "测试验收", "id": "oc_1a020f733a22d508835aebef7e376956" },
-    "req": { "name": "需求分析", "id": "oc_d750928284bcbd3555dfcd2b8c0f7901" }
+    "team": {
+      "name": "团队总群",
+      "id": "oc_3040292ea4376795cd72af3dacba0d2e"
+    },
+    "pm": {
+      "name": "项目经理",
+      "id": "oc_177c3fd5f7c9075c9e759f505a95b7a8",
+      "appIdEnv": "LARK_PM_APP_ID",
+      "appSecretEnv": "LARK_PM_APP_SECRET"
+    },
+    "dev": {
+      "name": "开发",
+      "id": "oc_4ec54bd0f0c6b6b83e6bc0af71aa931b",
+      "appIdEnv": "LARK_DEV_APP_ID",
+      "appSecretEnv": "LARK_DEV_APP_SECRET"
+    },
+    "ops": {
+      "name": "运维",
+      "id": "oc_a7133e0454d563432a0ee9c02e820c70",
+      "appIdEnv": "LARK_OPS_APP_ID",
+      "appSecretEnv": "LARK_OPS_APP_SECRET"
+    },
+    "qa": {
+      "name": "测试验收",
+      "id": "oc_1a020f733a22d508835aebef7e376956",
+      "appIdEnv": "LARK_QA_APP_ID",
+      "appSecretEnv": "LARK_QA_APP_SECRET"
+    },
+    "req": {
+      "name": "需求分析",
+      "id": "oc_d750928284bcbd3555dfcd2b8c0f7901",
+      "appIdEnv": "LARK_REQ_APP_ID",
+      "appSecretEnv": "LARK_REQ_APP_SECRET"
+    }
   },
   "roles": {
     "team-lead": "pm",
@@ -23,7 +51,24 @@
     "devops-engineer": "ops"
   },
   "broadcast": {
-    "team": ["project", "done", "block", "pause", "resume", "promote"],
-    "pm": ["project", "submit", "done", "revise", "block", "interrupt", "pause", "resume", "promote"]
+    "team": [
+      "project",
+      "done",
+      "block",
+      "pause",
+      "resume",
+      "promote"
+    ],
+    "pm": [
+      "project",
+      "submit",
+      "done",
+      "revise",
+      "block",
+      "interrupt",
+      "pause",
+      "resume",
+      "promote"
+    ]
   }
 }
