@@ -3,6 +3,8 @@ data/.lark-lock/
 data/*.tmp
 data/hook-errors.log
 data/lark-state.json
+data/lark-inbox.json
+data/.lark-in-lock/
 models/*.tmp
 notify/*.tmp
 .env

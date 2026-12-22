@@ -70,5 +70,13 @@
       "resume",
       "promote"
     ]
+  },
+  "replies": {
+    "enabled": true,
+    "groupOwners": {
+      "team": [
+        "ou_bc8dee32d70720291dcee0f22449395b"
+      ]
+    }
   }
 }
